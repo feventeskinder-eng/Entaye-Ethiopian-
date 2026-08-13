@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entaye Ethiopian Restaurant — Herndon, Virginia</title>
+<meta name="description" content="Entaye Ethiopian Restaurant in Herndon, Virginia. Slow-cooked wots, fresh injera, and communal mesob dining. Where every meal feels like home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;1,9..144,450&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#2A1810;
+    --espresso-2:#1D1009;
+    --parchment:#F6EFE2;
+    --parchment-2:#EFE5D1;
+    --rust:#A83E2C;
+    --rust-dark:#8A2F20;
+    --gold:#C08A34;
+    --gold-light:#DDB05C;
+    --forest:#4B5A34;
+    --ink:#2B2118;
+    --ink-soft:#5C5245;
+    --cream-line: rgba(42,24,16,0.12);
+    --shadow: 0 20px 50px rgba(30,15,8,0.18);
+    --radius: 2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+  }
+  p{margin:0;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+
+  .eyebrow{
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:12.5px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--rust);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:1px;
+    background:var(--rust);
+    display:inline-block;
+  }
+
+  /* ===== reveal on scroll ===== */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ===================== WEAVE DIVIDER (signature element) ===================== */
+  .weave{
+    height:22px;
+    width:100%;
+    background-image:
+      linear-gradient(135deg, var(--gold) 25%, transparent 25%),
+      linear-gradient(225deg, var(--gold) 25%, transparent 25%),
+      linear-gradient(45deg, var(--rust) 25%, transparent 25%),
+      linear-gradient(315deg, var(--rust) 25%, transparent 25%);
+    background-position: 11px 0, 11px 0, 0 0, 0 0;
+    background-size: 22px 22px;
+    background-repeat: repeat-x;
+    background-color: var(--espresso);
+  }
+  .weave.on-cream{ background-color: var(--parchment-2); }
+
+  /* ===================== NAV ===================== */
+  header.site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:20px 0;
+    transition: background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  header.site-nav.solid{
+    background:rgba(42,24,16,0.96);
+    padding:12px 0;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    backdrop-filter: blur(6px);
+  }
+  .nav-inner{
+    max-width:1160px; margin:0 auto; padding:0 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-logo{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    letter-spacing:0.16em;
+    color:var(--parchment);
+    font-weight:600;
+  }
+  .nav-links{display:flex; gap:34px; align-items:center;}
+  .nav-links a{
+    font-size:13.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--parchment);
+    opacity:0.85;
+    transition:opacity .2s ease;
+    position:relative;
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    border:1px solid var(--gold-light);
+    padding:9px 20px;
+    border-radius:var(--radius);
+    font-size:12.5px !important;
+    letter-spacing:0.1em;
+  }
+  .nav-cta:hover{background:var(--gold-light); color:var(--espresso) !important;}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; padding:6px;}
+  .nav-toggle span{width:24px;height:2px;background:var(--parchment);display:block;}
+
+  /* ===================== HERO ===================== */
+  .hero{
+    position:relative;
+    padding:180px 0 120px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0; z-index:0;
+    background-image:url('photos/combo-doro.jpg');
+    background-size:cover;
+    background-position:center 30%;
+    opacity:0.32;
+    filter:saturate(1.1);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0; z-index:1;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(200,138,52,0.28), transparent 45%),
+      radial-gradient(ellipse at 85% 10%, rgba(168,62,44,0.26), transparent 40%),
+      linear-gradient(180deg, rgba(29,16,9,0.94) 0%, rgba(42,24,16,0.92) 45%, #241408 100%);
+    pointer-events:none;
+  }
+  .hero-content{position:relative; z-index:2;}
+  .hero-mark{
+    width:64px; height:64px;
+    margin:0 auto 26px;
+    opacity:0.92;
+  }
+  .hero .kicker{
+    color:var(--gold-light);
+    font-size:13px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    margin-bottom:20px;
+    font-weight:500;
+  }
+  .hero h1{
+    color:var(--parchment);
+    font-size:clamp(52px, 9vw, 108px);
+    letter-spacing:0.06em;
+    line-height:0.95;
+    font-weight:600;
+  }
+  .hero h1 span{
+    display:block;
+    font-size:0.28em;
+    letter-spacing:0.42em;
+    color:var(--gold-light);
+    margin-top:18px;
+    font-family:'Work Sans',sans-serif;
+    font-weight:500;
+  }
+  .hero .amharic{
+    font-size:22px;
+    color:rgba(246,239,226,0.55);
+    margin-top:14px;
+    letter-spacing:0.05em;
+  }
+  .hero-tagline{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:450;
+    font-size:clamp(20px,2.6vw,28px);
+    color:var(--parchment);
+    margin:38px auto 0;
+    max-width:600px;
+    line-height:1.5;
+  }
+  .hero-sub{
+    color:rgba(246,239,226,0.68);
+    font-size:16px;
+    max-width:460px;
+    margin:16px auto 0;
+    line-height:1.7;
+  }
+  .hero-actions{
+    display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+    margin-top:44px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 30px;
+    font-size:13px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-radius:var(--radius);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-primary{
+    background:var(--rust);
+    color:var(--parchment);
+    box-shadow:0 10px 26px rgba(168,62,44,0.35);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(168,62,44,0.45);}
+  .btn-ghost{
+    border:1px solid rgba(246,239,226,0.4);
+    color:var(--parchment);
+  }
+  .btn-ghost:hover{border-color:var(--gold-light); background:rgba(246,239,226,0.06); transform:translateY(-2px);}
+  .btn-dark{
+    background:var(--espresso);
+    color:var(--parchment);
+  }
+  .btn-dark:hover{background:var(--espresso-2); transform:translateY(-2px);}
+
+  /* ===================== SECTION GENERIC ===================== */
+  section{padding:104px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head h2{font-size:clamp(34px,4.2vw,50px); line-height:1.08;}
+  .section-head p{margin-top:18px; color:var(--ink-soft); font-size:16.5px; line-height:1.7;}
+
+  /* ===================== ABOUT ===================== */
+  .about{background:var(--parchment);}
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;
+  }
+  .about-copy p{color:var(--ink-soft); font-size:16.5px; line-height:1.85; margin-bottom:18px;}
+  .about-copy p.lead{
+    font-family:'Fraunces', serif;
+    font-size:23px;
+    color:var(--ink);
+    line-height:1.5;
+    font-weight:450;
+    font-style:italic;
+  }
+  .chip-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px;}
+  .chip{
+    border:1px solid var(--cream-line);
+    padding:10px 18px;
+    font-size:13px;
+    letter-spacing:0.04em;
+    color:var(--ink);
+    display:flex; align-items:center; gap:8px;
+  }
+  .chip::before{content:"●"; color:var(--rust); font-size:8px;}
+
+  .about-art{
+    position:relative;
+    aspect-ratio:1/1.05;
+    background:linear-gradient(150deg, var(--parchment-2), #E4D6B8);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .about-art img{
+    width:100%; height:100%; object-fit:cover;
+    display:block;
+  }
+  .about-art .ring{
+    position:absolute; inset:16px;
+    border:1px solid rgba(246,239,226,0.55);
+    border-radius:4px;
+    z-index:2;
+    pointer-events:none;
+  }
+
+  /* ===================== MENU ===================== */
+  .menu{background:var(--parchment-2);}
+  .menu-tabs{
+    display:flex; gap:8px; overflow-x:auto; padding-bottom:6px;
+    margin-bottom:48px; -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .menu-tabs::-webkit-scrollbar{display:none;}
+  .menu-tab{
+    white-space:nowrap;
+    padding:12px 22px;
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--ink-soft);
+    border:1px solid var(--cream-line);
+    background:var(--parchment);
+    border-radius:30px;
+    transition:all .25s ease;
+    flex-shrink:0;
+  }
+  .menu-tab:hover{border-color:var(--rust); color:var(--rust);}
+  .menu-tab.active{
+    background:var(--rust); color:var(--parchment); border-color:var(--rust);
+  }
+
+  .menu-panel{display:none;}
+  .menu-panel.active{display:block; animation:fadeIn .5s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  .menu-panel-note{
+    font-size:14px; color:var(--ink-soft); font-style:italic; margin-bottom:26px;
+  }
+  .dish-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 48px;}
+  .dish{
+    padding:22px 0;
+    border-bottom:1px solid var(--cream-line);
+  }
+  .dish-top{display:flex; align-items:baseline; gap:10px;}
+  .dish-name{font-family:'Fraunces',serif; font-weight:600; font-size:17.5px; color:var(--ink);}
+  .dish-amharic{font-size:13px; color:var(--gold); font-weight:500;}
+  .dish-leader{flex:1; border-bottom:1.5px dotted var(--cream-line); transform:translateY(-4px); min-width:16px;}
+  .dish-price{font-family:'Fraunces',serif; font-weight:600; font-size:16.5px; color:var(--rust); white-space:nowrap;}
+  .dish-desc{font-size:14.5px; color:var(--ink-soft); line-height:1.6; margin-top:6px; max-width:92%;}
+  .dish-star{color:var(--rust); font-size:13px; margin-left:2px;}
+
+  .kids-block{margin-top:8px; padding-top:34px; border-top:1px dashed var(--cream-line);}
+  .kids-block h4{font-size:13px; letter-spacing:0.16em; text-transform:uppercase; color:var(--forest); margin-bottom:22px;}
+
+  .veg-tiers{
+    margin-top:36px; padding:26px 28px; background:var(--parchment);
+    border:1px solid var(--cream-line); border-radius:4px;
+  }
+  .veg-tiers p.desc{font-size:14.5px; color:var(--ink-soft); line-height:1.75; margin-bottom:18px;}
+  .tier-row{display:flex; justify-content:space-between; padding:9px 0; font-size:15px; border-bottom:1px dotted var(--cream-line);}
+  .tier-row:last-child{border-bottom:none;}
+  .tier-row b{font-family:'Fraunces',serif; color:var(--rust);}
+
+  .extras-strip{
+    margin-top:64px; padding-top:44px; border-top:1px solid var(--cream-line);
+  }
+  .extras-strip h4{font-size:13px; letter-spacing:0.16em; text-transform:uppercase; color:var(--forest); margin-bottom:22px;}
+  .extras-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px 40px;}
+  .extras-list li{display:flex; justify-content:space-between; font-size:14.5px; padding:8px 0; border-bottom:1px dotted var(--cream-line); color:var(--ink-soft);}
+  .extras-list li b{color:var(--ink); font-weight:600;}
+
+  .menu-legend{margin-top:40px; font-size:13px; color:var(--ink-soft); line-height:1.7; max-width:640px;}
+
+  /* ===================== COMBO / SIGNATURE FEATURE ===================== */
+  .combo{
+    background:linear-gradient(160deg, var(--espresso-2), var(--espresso));
+    color:var(--parchment);
+    position:relative;
+    overflow:hidden;
+  }
+  .combo::before{
+    content:"";
+    position:absolute; top:-120px; right:-120px; width:400px; height:400px;
+    background:radial-gradient(circle, rgba(200,138,52,0.18), transparent 70%);
+  }
+  .combo-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:64px; align-items:center;}
+  .combo .eyebrow{color:var(--gold-light);}
+  .combo .eyebrow::before{background:var(--gold-light);}
+  .combo h2{color:var(--parchment); font-size:clamp(32px,4vw,46px); line-height:1.1;}
+  .combo p.desc{color:rgba(246,239,226,0.72); margin-top:20px; font-size:16px; line-height:1.8;}
+  .combo-basket{
+    position:relative; aspect-ratio:1/1;
+    border-radius:6px; overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,0.45);
+    border:1px solid rgba(246,239,226,0.12);
+  }
+  .combo-basket img{
+    width:100%; height:100%; object-fit:cover;
+  }
+  .combo-table{
+    margin-top:34px; border-top:1px solid rgba(246,239,226,0.18);
+  }
+  .combo-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:18px 0; border-bottom:1px solid rgba(246,239,226,0.18);
+  }
+  .combo-row .who{font-family:'Fraunces',serif; font-size:18px;}
+  .combo-row .who small{display:block; font-size:12.5px; color:rgba(246,239,226,0.55); font-family:'Work Sans',sans-serif; margin-top:3px; letter-spacing:0.02em;}
+  .combo-row .price{font-family:'Fraunces',serif; font-size:22px; color:var(--gold-light); font-weight:600;}
+
+  /* ===================== GALLERY ===================== */
+  .gallery{background:var(--parchment);}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    grid-auto-rows:150px;
+    gap:14px;
+  }
+  .gallery-grid a{
+    display:block; position:relative; overflow:hidden; border-radius:4px;
+    grid-column:span 3; grid-row:span 2;
+  }
+  .gallery-grid a.wide{grid-column:span 4; grid-row:span 2;}
+  .gallery-grid a.narrow{grid-column:span 2; grid-row:span 2;}
+  .gallery-grid a.tall{grid-row:span 3;}
+  .gallery-grid img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform .6s ease, filter .6s ease;
+  }
+  .gallery-grid a:hover img{transform:scale(1.06);}
+  .gallery-grid a::after{
+    content:attr(data-caption);
+    position:absolute; left:0; right:0; bottom:0;
+    padding:14px 16px 12px;
+    font-size:12.5px; letter-spacing:0.04em;
+    color:var(--parchment);
+    background:linear-gradient(0deg, rgba(20,10,5,0.75), transparent);
+    opacity:0; transform:translateY(6px);
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .gallery-grid a:hover::after{opacity:1; transform:translateY(0);}
+
+  /* ===================== VISIT ===================== */
+  .visit{background:var(--parchment);}
+  .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px;}
+  .info-list{margin-top:32px;}
+  .info-row{
+    display:flex; gap:20px; padding:20px 0; border-bottom:1px solid var(--cream-line);
+  }
+  .info-row:first-child{padding-top:0;}
+  .info-icon{
+    width:38px;height:38px; flex-shrink:0;
+    border:1px solid var(--rust); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .info-icon svg{width:17px;height:17px;}
+  .info-row h4{font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--forest); margin-bottom:6px;}
+  .info-row p{color:var(--ink-soft); font-size:15.5px; line-height:1.6;}
+  .info-row a.link{color:var(--rust); font-weight:600;}
+
+  .hours-card{
+    background:var(--parchment-2);
+    border:1px solid var(--cream-line);
+    padding:38px;
+    border-radius:4px;
+    position:relative;
+  }
+  .hours-card h3{font-size:22px; margin-bottom:24px;}
+  .hours-row{display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px dotted var(--cream-line); font-size:15px;}
+  .hours-row:last-of-type{border-bottom:none;}
+  .hours-row .day{color:var(--ink);font-weight:500;}
+  .hours-row .time{color:var(--ink-soft);}
+  .map-pin{
+    margin-top:28px; padding-top:24px; border-top:1px solid var(--cream-line);
+    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .map-pin p{font-size:14px; color:var(--ink-soft); max-width:220px;}
+
+  /* ===================== FOOTER ===================== */
+  footer{
+    background:var(--espresso-2);
+    color:rgba(246,239,226,0.7);
+    padding:70px 0 30px;
+  }
+  .footer-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:48px;
+    padding-bottom:48px; border-bottom:1px solid rgba(246,239,226,0.12);
+  }
+  .footer-logo{font-family:'Fraunces',serif; font-size:24px; letter-spacing:0.14em; color:var(--parchment); margin-bottom:14px;}
+  .footer-grid p{font-size:14.5px; line-height:1.75; max-width:300px;}
+  .footer-col h5{font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-light); margin-bottom:18px;}
+  .footer-col a, .footer-col p{display:block; font-size:14.5px; margin-bottom:10px; color:rgba(246,239,226,0.7);}
+  .footer-col a:hover{color:var(--gold-light);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    padding-top:26px; font-size:13px; color:rgba(246,239,226,0.45);
+  }
+  .footer-note{font-size:12px; line-height:1.7; color:rgba(246,239,226,0.4); max-width:900px; margin-top:14px;}
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width:860px){
+    .nav-links{
+      position:fixed; inset:0 0 0 auto; width:78%; max-width:320px;
+      background:var(--espresso); flex-direction:column; align-items:flex-start;
+      padding:100px 32px 40px; gap:26px;
+      transform:translateX(100%); transition:transform .4s ease;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-toggle{display:flex;}
+    .about-grid, .combo-grid, .visit-grid{grid-template-columns:1fr;}
+    .about-art{max-width:320px; margin:0 auto;}
+    .dish-grid{grid-template-columns:1fr;}
+    .extras-list{grid-template-columns:1fr;}
+    section{padding:76px 0;}
+    .wrap{padding:0 22px;}
+    .combo-basket{max-width:260px; margin:0 auto;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:130px;}
+    .gallery-grid a, .gallery-grid a.wide, .gallery-grid a.narrow{grid-column:span 1; grid-row:span 2;}
+    .gallery-grid a.tall{grid-row:span 3;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{transition:none; opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">ENTAYE</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#combo">Combo Platters</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+      <a href="#visit" class="nav-cta">Directions</a>
+    </nav>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <svg class="hero-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M50 12c-7 0-12 6-12 13 0 5 3 9 7 11-9 3-15 11-15 21v6h40v-6c0-10-6-18-15-21 4-2 7-6 7-11 0-7-5-13-12-13z" stroke="#DDB05C" stroke-width="1.6"/>
+      <path d="M50 46c10 4 16 13 16 24" stroke="#DDB05C" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <p class="kicker">Herndon, Virginia</p>
+    <h1>ENTAYE<span>Ethiopian Restaurant</span></h1>
+    <p class="amharic">እናትዬ · የኢትዮያ ምግብ ቤት</p>
+    <p class="hero-tagline">"Where every meal feels like home."</p>
+    <p class="hero-sub">Entaye means <em>Mother</em> — every dish is slow-cooked, hand-spiced, and served the way it's always been done: shared, from one plate, with people you love.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-primary">View the Menu</a>
+      <a href="#visit" class="btn btn-ghost">Get Directions</a>
+    </div>
+  </div>
+</section>
+<div class="weave"></div>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <p class="eyebrow">Our Story</p>
+      <h2 style="margin-bottom:26px;">A table set the way our mothers set it.</h2>
+      <p class="lead">Entaye means Mother — every dish is made with the love, warmth, and comfort of home.</p>
+      <p>In Ethiopia, a meal was never just food. It was injera stretched across a shared plate, stews simmered since morning, and hands reaching in together instead of forks passed around. That's the table we've built in Herndon.</p>
+      <p>Every wot at Entaye starts with berbere and niter kibbeh made in-house, slow-cooked the way it takes — not the way that's fast. Our injera is baked fresh daily. If you grew up on this food, we hope it tastes like home. If you're trying it for the first time, welcome — pull up a chair, we'll show you how it's done.</p>
+      <div class="chip-row">
+        <span class="chip">Slow-cooked wots, daily</span>
+        <span class="chip">Fresh injera, baked in-house</span>
+        <span class="chip">Communal mesob dining</span>
+        <span class="chip">Ethiopian coffee ceremony</span>
+      </div>
+    </div>
+    <div class="about-art reveal">
+      <div class="ring"></div>
+      <img src="photos/interior.jpg" alt="Entaye's dining room, with a coffee ceremony painting on the wall and cafe seating" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="weave on-cream"></div>
+
+<!-- ================= MENU ================= -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The Table</p>
+      <h2>Our Menu</h2>
+      <p>Every entrée is served with injera. Dishes marked ★ are raw or lightly heated, prepared the traditional way.</p>
+    </div>
+
+    <div class="menu-tabs" id="menuTabs">
+      <button class="menu-tab active" data-tab="breakfast">Breakfast</button>
+      <button class="menu-tab" data-tab="appetizers">Appetizers &amp; Kids</button>
+      <button class="menu-tab" data-tab="stews">Stews · Wot</button>
+      <button class="menu-tab" data-tab="veg">Vegetarian</button>
+      <button class="menu-tab" data-tab="tibs">Sautéed · Tibs</button>
+      <button class="menu-tab" data-tab="kitfo">Beef Tartar · Kitfo</button>
+      <button class="menu-tab" data-tab="drinks">Drinks &amp; Wine</button>
+    </div>
+
+    <!-- BREAKFAST -->
+    <div class="menu-panel active" data-panel="breakfast">
+      <div class="dish-grid">
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Ethiopian Scramble Egg</span><span class="dish-amharic">እንቁላል ፍርፍር</span><span class="dish-leader"></span><span class="dish-price">$14.00</span></div>
+          <p class="dish-desc">Four eggs scrambled with tomatoes, onions, garlic, and jalapeño, served with injera.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Scramble Egg</span><span class="dish-amharic">እንቁላል ፍርፍር</span><span class="dish-leader"></span><span class="dish-price">$12.00</span></div>
+          <p class="dish-desc">Four scrambled eggs.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Egg Loaf</span><span class="dish-amharic">እንቁላል በስጋ</span><span class="dish-leader"></span><span class="dish-price">$17.00</span></div>
+          <p class="dish-desc">Four scrambled eggs mixed with ground beef, tomatoes, onions, garlic, and jalapeño, served with injera.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPETIZERS & KIDS -->
+    <div class="menu-panel" data-panel="appetizers">
+      <div class="dish-grid">
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Sinig</span><span class="dish-amharic">ሲኒግ</span><span class="dish-leader"></span><span class="dish-price">$2.75</span></div>
+          <p class="dish-desc">One jalapeño stuffed with cooked tomatoes and onions.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Tomato Salad</span><span class="dish-amharic">የቲማቲም ሰላጣ</span><span class="dish-leader"></span><span class="dish-price">$11.00</span></div>
+          <p class="dish-desc">Freshly diced tomatoes, red onion, jalapeño, and raisins, drizzled with lemon and olive oil.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Mix Veg Sambusa</span><span class="dish-amharic">የምስር ሳምቡሳ</span><span class="dish-leader"></span><span class="dish-price">$3.00</span></div>
+          <p class="dish-desc">Pastry shell filled with lentils, onions, and jalapeño.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Sambusa with Meat</span><span class="dish-amharic">የስጋ ሳምቡሳ</span><span class="dish-leader"></span><span class="dish-price">$3.50</span></div>
+          <p class="dish-desc">Pastry shell filled with ground beef, onions, and jalapeño.</p>
+        </div>
+      </div>
+      <div class="kids-block">
+        <h4>Kids Special</h4>
+        <div class="dish-grid">
+          <div class="dish"><div class="dish-top"><span class="dish-name">French Fries</span><span class="dish-leader"></span><span class="dish-price">$5.00</span></div></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Chicken Nuggets</span><span class="dish-leader"></span><span class="dish-price">$6.00</span></div><p class="dish-desc">Six chicken nuggets.</p></div>
+          <div class="dish"><div class="dish-top"><span class="dish-name">Kids' Drinks</span><span class="dish-leader"></span><span class="dish-price">$3.00</span></div><p class="dish-desc">Milk or juice.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEWS -->
+    <div class="menu-panel" data-panel="stews">
+      <p class="menu-panel-note">ወጥ — simmered slow, served with injera.</p>
+      <div class="dish-grid">
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Doro Wot</span><span class="dish-amharic">ዶሮ ወጥ</span><span class="dish-leader"></span><span class="dish-price">$21.00</span></div>
+          <p class="dish-desc">Chicken drumsticks sautéed with onions, garlic, ginger, cardamom, berbere, and herbal butter stew.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Key Siga Wot / Beef Stew</span><span class="dish-amharic">የበሬ ሥጋ ወጥ</span><span class="dish-leader"></span><span class="dish-price">$21.00</span></div>
+          <p class="dish-desc">Diced beef, onions, garlic, cardamom, berbere, and kibe, stewed.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Yebeg Alecha Wot / Lamb Curry</span><span class="dish-amharic">የበግ አልቻ ወጥ</span><span class="dish-leader"></span><span class="dish-price">$19.00</span></div>
+          <p class="dish-desc">Diced lamb, onions, garlic, turmeric, Ethiopian herbal butter, ginger, jalapeño.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Misto</span><span class="dish-amharic">ሚስቶ</span><span class="dish-leader"></span><span class="dish-price">$19.00</span></div>
+          <p class="dish-desc">Diced beef and lamb, onions, garlic, cardamom, berbere, and kibe — beef stew and lamb curry together.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- VEGETARIAN -->
+    <div class="menu-panel" data-panel="veg">
+      <div class="dish-grid">
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Entaye Special Shiro Wot</span><span class="dish-amharic">እናትዬ ሽሮ</span><span class="dish-leader"></span><span class="dish-price">$16.00</span></div>
+          <p class="dish-desc">Chickpea powder stew mixed with berbere, red onion, garlic, and jalapeño.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Fish Dullet</span><span class="dish-amharic">አሳ ዱለት</span><span class="dish-leader"></span><span class="dish-price">$20.00</span></div>
+          <p class="dish-desc">Chopped white fish sautéed with onion, tomato, garlic, jalapeño, with or without hot sauce.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Firfir</span><span class="dish-amharic">ፍርፍር</span><span class="dish-leader"></span><span class="dish-price">$18.00</span></div>
+          <p class="dish-desc">Shredded injera, diced tomatoes, jalapeño, red onion, and garlic.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Combo</span><span class="dish-amharic">በአይነት</span><span class="dish-leader"></span><span class="dish-price">$18.00</span></div>
+          <p class="dish-desc">Shredded injera, diced tomatoes, jalapeño, red onion, and garlic.</p>
+        </div>
+      </div>
+      <div class="veg-tiers">
+        <p class="desc">The Vegetarian Combo mixes across our full plant-based table: spicy split lentils (misir wot), mild lentils (alecha), yellow peas (kikwot), spinach and collard greens (gomen), cabbage (tikil gomen), potato stew (dinich wot), green beans, chickpea stew (shiro), tomato-soaked injera (timatim), and sautéed mushrooms (vegan dullet) — served with injera.</p>
+        <div class="tier-row"><span>5 Items</span><b>$18.00</b></div>
+        <div class="tier-row"><span>7 Items</span><b>$26.00</b></div>
+        <div class="tier-row"><span>10 Items</span><b>$36.00</b></div>
+      </div>
+    </div>
+
+    <!-- TIBS -->
+    <div class="menu-panel" data-panel="tibs">
+      <p class="menu-panel-note">ጥብስ — sautéed to order.</p>
+      <div class="dish-grid">
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Lega Tibs (Beef/Lamb)</span><span class="dish-amharic">ለጋ ጥብስ</span><span class="dish-leader"></span><span class="dish-price">$19.00</span></div>
+          <p class="dish-desc">Diced beef or lamb in a mild sauce of herbal butter, onion, tomato, and garlic.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Derek Tibs (Beef/Lamb)</span><span class="dish-amharic">ደረቅ ጥብስ</span><span class="dish-leader"></span><span class="dish-price">$20.00</span></div>
+          <p class="dish-desc">Diced beef or lamb, sautéed well done with onion, garlic, tomato, herbal butter, jalapeño, and special spices.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Gored Gored</span><span class="dish-star">★</span><span class="dish-amharic">ጎረድ ጎረድ</span><span class="dish-leader"></span><span class="dish-price">$19.00</span></div>
+          <p class="dish-desc">Raw cubed beef, lightly heated with berbere and kibe.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Qurt</span><span class="dish-star">★</span><span class="dish-amharic">ቁርጥ</span><span class="dish-leader"></span><span class="dish-price">$19.00</span></div>
+          <p class="dish-desc">Diced raw beef, served with mitmita and awaze.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Geba Weta</span><span class="dish-amharic">ገባ ወጣ</span><span class="dish-leader"></span><span class="dish-price">$19.00</span></div>
+          <p class="dish-desc">Lean beef sautéed with onion, jalapeño, rosemary, and herbal butter.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Dullet</span><span class="dish-star">★</span><span class="dish-amharic">ዱለት</span><span class="dish-leader"></span><span class="dish-price">$19.00</span></div>
+          <p class="dish-desc">Cleaned lamb tripe and liver with lean red meat, onion, garlic, jalapeño, and mitmita.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Tibs Firfir (Beef/Lamb)</span><span class="dish-amharic">ጥብስ ፍርፍር</span><span class="dish-leader"></span><span class="dish-price">$19.00</span></div>
+          <p class="dish-desc">Lega tibs sautéed together with shredded injera.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- KITFO -->
+    <div class="menu-panel" data-panel="kitfo">
+      <p class="menu-panel-note">ክትፎ — hand-minced beef tartar, seasoned to order.</p>
+      <div class="dish-grid">
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Entaye Special Kitfo</span><span class="dish-star">★</span><span class="dish-amharic">እንታዬ ክትፎ</span><span class="dish-leader"></span><span class="dish-price">$23.00</span></div>
+          <p class="dish-desc">Lean ground beef with kibe, cardamom, and mitmita. Served with regular or spicy ayib, gomen, kocho, and injera.</p>
+        </div>
+        <div class="dish">
+          <div class="dish-top"><span class="dish-name">Regular Kitfo</span><span class="dish-star">★</span><span class="dish-amharic">ክትፎ</span><span class="dish-leader"></span><span class="dish-price">$19.00</span></div>
+          <p class="dish-desc">Lean ground beef with kibe, cardamom, and mitmita. Served with regular or spicy ayib and injera.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-panel" data-panel="drinks">
+      <div class="dish-grid">
+        <div class="dish"><div class="dish-top"><span class="dish-name">Drip Coffee</span><span class="dish-leader"></span><span class="dish-price">$3.50</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Espresso</span><span class="dish-leader"></span><span class="dish-price">$3.50</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Macchiato</span><span class="dish-leader"></span><span class="dish-price">$4.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Cappuccino</span><span class="dish-leader"></span><span class="dish-price">$5.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Americano</span><span class="dish-leader"></span><span class="dish-price">$4.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Latte</span><span class="dish-leader"></span><span class="dish-price">$5.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Hot Chocolate</span><span class="dish-leader"></span><span class="dish-price">$5.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Coffee Mocha</span><span class="dish-leader"></span><span class="dish-price">$6.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Caramel Latte</span><span class="dish-leader"></span><span class="dish-price">$6.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Caramel Macchiato</span><span class="dish-leader"></span><span class="dish-price">$6.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Cinnamon Tea</span><span class="dish-leader"></span><span class="dish-price">$3.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Iced Coffee</span><span class="dish-leader"></span><span class="dish-price">$4.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Iced Lemonade</span><span class="dish-leader"></span><span class="dish-price">$3.50</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Iced Cappuccino</span><span class="dish-leader"></span><span class="dish-price">$5.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Mango Juice</span><span class="dish-leader"></span><span class="dish-price">$3.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Habesha Beer</span><span class="dish-leader"></span><span class="dish-price">$5.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">St. George Beer</span><span class="dish-leader"></span><span class="dish-price">$5.00</span></div></div>
+        <div class="dish"><div class="dish-top"><span class="dish-name">Ethiopian Honey Wine</span><span class="dish-leader"></span><span class="dish-price">Glass $9 · Bottle $35</span></div></div>
+      </div>
+    </div>
+
+    <div class="extras-strip">
+      <h4>Extras</h4>
+      <ul class="extras-list">
+        <li>Extra Injera <b>$2.00</b></li>
+        <li>Ethiopian Injera <b>$3.00</b></li>
+        <li>Extra Vegetarian Dish <b>$7.00</b></li>
+        <li>Extra Wot / Stew <b>$10.00</b></li>
+        <li>Extra Egg <b>$2.00</b></li>
+      </ul>
+    </div>
+
+    <p class="menu-legend">★ Contains or may contain raw or undercooked ingredients. Consuming raw or undercooked meat, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness. An 18% gratuity is added for parties of 6 or more.</p>
+  </div>
+</section>
+
+<div class="weave"></div>
+
+<!-- ================= COMBO FEATURE ================= -->
+<section class="combo" id="combo">
+  <div class="wrap combo-grid">
+    <div class="combo-basket reveal">
+      <img src="photos/combo-doro.jpg" alt="The Entaye Special Combo platter with doro wot, tibs, and five vegetarian dishes on injera" loading="lazy">
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Built to Share</p>
+      <h2>The Entaye Special Combo</h2>
+      <p class="desc">Our signature mesob platter: five vegetarian dishes rotating through the week, plus your choice of tibs, beef stew, lamb curry, chicken stew, or doro wot. Served family-style, straight onto injera, for one person or a table of four.</p>
+      <div class="combo-table">
+        <div class="combo-row"><span class="who">For 1<small>1 meat choice</small></span><span class="price">$28.00</span></div>
+        <div class="combo-row"><span class="who">For 2<small>2 meat choices</small></span><span class="price">$50.00</span></div>
+        <div class="combo-row"><span class="who">For 3<small>3 meat choices</small></span><span class="price">$70.00</span></div>
+        <div class="combo-row"><span class="who">For 4<small>4 meat choices</small></span><span class="price">$95.00</span></div>
+      </div>
+      <a href="#visit" class="btn btn-primary" style="margin-top:36px;">Reserve a Table</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">From Our Table</p>
+      <h2>A Look Inside</h2>
+      <p>Every platter is built to share — here's what lands on the table.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <a href="photos/combo-veg-meat.jpg" target="_blank" rel="noopener" class="wide tall" data-caption="Special Combo — vegetarian &amp; meat">
+        <img src="photos/combo-veg-meat.jpg" alt="Entaye combo platter with vegetarian dishes and tibs on injera" loading="lazy">
+      </a>
+      <a href="photos/combo-veg.jpg" target="_blank" rel="noopener" class="narrow" data-caption="Vegetarian combo platter">
+        <img src="photos/combo-veg.jpg" alt="Vegetarian combo platter with lentils, greens, and salads" loading="lazy">
+      </a>
+      <a href="photos/kitfo-raw.jpg" target="_blank" rel="noopener" class="narrow tall" data-caption="Kitfo &amp; gored gored">
+        <img src="photos/kitfo-raw.jpg" alt="Kitfo and gored gored beef tartar platter" loading="lazy">
+      </a>
+      <a href="photos/combo-meat.jpg" target="_blank" rel="noopener" class="narrow" data-caption="Beef &amp; lamb combo">
+        <img src="photos/combo-meat.jpg" alt="Beef and lamb tibs combo platter" loading="lazy">
+      </a>
+      <a href="photos/macchiato.jpg" target="_blank" rel="noopener" class="narrow" data-caption="Macchiato">
+        <img src="photos/macchiato.jpg" alt="Macchiato served in a glass at Entaye" loading="lazy">
+      </a>
+      <a href="photos/interior.jpg" target="_blank" rel="noopener" class="wide" data-caption="Inside Entaye">
+        <img src="photos/interior.jpg" alt="Entaye dining room with coffee ceremony painting" loading="lazy">
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="weave on-cream"></div>
+
+<!-- ================= VISIT ================= -->
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="reveal">
+      <p class="eyebrow">Find Us</p>
+      <h2 style="font-size:clamp(32px,4vw,44px);">Visit Entaye</h2>
+      <p style="margin-top:16px; color:var(--ink-soft); font-size:16px; line-height:1.7;">Come hungry, come curious — we'll walk you through the menu, and the mesob, either way.</p>
+
+      <div class="info-list">
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#A83E2C" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></div>
+          <div>
+            <h4>Address</h4>
+            <p>275 Sunset Park Dr, Herndon, VA 20170</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#A83E2C" stroke-width="1.8"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.6 21 3 14.4 3 6a2 2 0 0 1 1-2z"/></svg></div>
+          <div>
+            <h4>Phone</h4>
+            <p><a class="link" href="tel:+17034352166">(703) 435-2166</a> — call ahead for parties of 6 or more</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#A83E2C" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <div>
+            <h4>Reservations</h4>
+            <p>Walk-ins welcome. For groups and the Special Combo platter, we recommend calling ahead.</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#A83E2C" stroke-width="1.8"><path d="M4 20 20 4M4 20l4-1 10-10-3-3L5 16l-1 4z"/></svg></div>
+          <div>
+            <h4>Coffee Ceremony</h4>
+            <p>Ask about our traditional jebena coffee service, brewed and poured tableside.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="hours-card">
+        <h3>Hours</h3>
+        <div class="hours-row"><span class="day">Monday</span><span class="time">10 AM – 8:30 PM</span></div>
+        <div class="hours-row"><span class="day">Tuesday</span><span class="time">10 AM – 8:30 PM</span></div>
+        <div class="hours-row"><span class="day">Wednesday</span><span class="time">10 AM – 8:30 PM</span></div>
+        <div class="hours-row"><span class="day">Thursday</span><span class="time">10 AM – 8:30 PM</span></div>
+        <div class="hours-row"><span class="day">Friday</span><span class="time">10 AM – 8:30 PM</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span class="time">10 AM – 8:30 PM</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span class="time">Closed</span></div>
+        <div class="map-pin">
+          <p>Right in Herndon — easy parking, easy to find.</p>
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Entaye+Ethiopian+Restaurant+275+Sunset+Park+Dr+Herndon+VA+20170" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="weave"></div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">ENTAYE</div>
+        <p>Entaye is where the aroma, delicious taste, and comfort of the kitchen takes you home. Missing your mother's cooking? Come and dine with us at Entaye.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#about">Our Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#combo">Combo Platters</a>
+        <a href="#visit">Visit &amp; Hours</a>
+      </div>
+      <div class="footer-col">
+        <h5>Visit</h5>
+        <p>275 Sunset Park Dr, Herndon, VA 20170</p>
+        <a href="tel:+17034352166">(703) 435-2166</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Entaye+Ethiopian+Restaurant+275+Sunset+Park+Dr+Herndon+VA+20170" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Entaye Ethiopian Restaurant, Herndon VA</span>
+      <span>18% gratuity added for parties of 6+</span>
+    </div>
+    <p class="footer-note">★ Contains or may contain raw or undercooked ingredients. Consuming raw or undercooked meat, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.</p>
+  </div>
+</footer>
+
+<script>
+  // Nav solid on scroll
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('solid', window.scrollY > 60);
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Menu tabs
+  const tabs = document.querySelectorAll('.menu-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`.menu-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
